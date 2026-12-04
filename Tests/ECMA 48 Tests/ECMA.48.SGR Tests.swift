@@ -86,6 +86,12 @@ extension `ECMA.48.Screen Tests` {
                 #expect(ECMA.`48`.Screen.alternateBufferEnter == "\u{001B}[?1049h")
                 #expect(ECMA.`48`.Screen.alternateBufferLeave == "\u{001B}[?1049l")
             }
+
+            @Test func `alternate buffer sequences share the CSI private mode prefix and differ in their final byte`() {
+                #expect(ECMA.`48`.Screen.alternateBufferEnter.hasPrefix("\u{001B}[?"))
+                #expect(ECMA.`48`.Screen.alternateBufferLeave.hasPrefix("\u{001B}[?"))
+                #expect(ECMA.`48`.Screen.alternateBufferEnter.dropLast() == ECMA.`48`.Screen.alternateBufferLeave.dropLast())
+            }
         }
     }
 }

@@ -7,7 +7,9 @@ extension Terminal.Mode {
 
 extension Terminal.Mode.Screen {
 
-    public static let enable: Swift::String = ECMA.`48`.Screen.alternateBufferEnter
+    @available(*, deprecated, message: "use ECMA.`48`.Screen.alternateBufferEnter")
+    public static var enable: Swift::String { ECMA.`48`.Screen.alternateBufferEnter }
 
-    public static let disable: Swift::String = ECMA.`48`.Screen.alternateBufferLeave
+    @available(*, deprecated, message: "use ECMA.`48`.Screen.alternateBufferLeave")
+    public static var disable: Swift::String { ECMA.`48`.Screen.alternateBufferLeave }
 }

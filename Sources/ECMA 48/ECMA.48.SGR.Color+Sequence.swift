@@ -3,12 +3,7 @@ extension ECMA.`48`.SGR.Color {
     public var foreground: String {
         switch self {
         case .palette(let p):
-            guard p.isBright else {
-
-                return "\(ECMA.`48`.csi)\(30 + p.rawValue)m"
-            }
-
-            return "\(ECMA.`48`.csi)\(90 + p.base.rawValue)m"
+            return "\(ECMA.`48`.csi)\(p.foreground)m"
 
         case .extended(let n):
 
@@ -23,12 +18,7 @@ extension ECMA.`48`.SGR.Color {
     public var background: String {
         switch self {
         case .palette(let p):
-            guard p.isBright else {
-
-                return "\(ECMA.`48`.csi)\(40 + p.rawValue)m"
-            }
-
-            return "\(ECMA.`48`.csi)\(100 + p.base.rawValue)m"
+            return "\(ECMA.`48`.csi)\(p.background)m"
 
         case .extended(let n):
 

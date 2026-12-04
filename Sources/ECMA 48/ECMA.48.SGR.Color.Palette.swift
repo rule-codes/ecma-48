@@ -36,3 +36,16 @@ extension ECMA.`48`.SGR.Color.Palette {
         return base
     }
 }
+
+extension ECMA.`48`.SGR.Color.Palette {
+
+    /// The SGR parameter that selects the color as foreground: 30 to 37, or 90 to 97 when bright.
+    var foreground: Int {
+        isBright ? 90 + rawValue - 8 : 30 + rawValue
+    }
+
+    /// The SGR parameter that selects the color as background: 40 to 47, or 100 to 107 when bright.
+    var background: Int {
+        isBright ? 100 + rawValue - 8 : 40 + rawValue
+    }
+}
