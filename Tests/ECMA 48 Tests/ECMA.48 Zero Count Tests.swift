@@ -9,14 +9,14 @@ extension `ECMA.48 Zero Count Tests` {
     struct `Zero counts` {
         @Test
         func `a relative move or scroll by zero emits nothing`() {
-            #expect(ECMA.`48`.Cursor.up(0) == "")
-            #expect(ECMA.`48`.Cursor.down(0) == "")
-            #expect(ECMA.`48`.Cursor.forward(0) == "")
-            #expect(ECMA.`48`.Cursor.back(0) == "")
-            #expect(ECMA.`48`.Cursor.nextLine(0) == "")
-            #expect(ECMA.`48`.Cursor.previousLine(0) == "")
-            #expect(ECMA.`48`.Screen.scrollUp(0) == "")
-            #expect(ECMA.`48`.Screen.scrollDown(0) == "")
+            #expect(ECMA.`48`.Cursor.up(0).isEmpty)
+            #expect(ECMA.`48`.Cursor.down(0).isEmpty)
+            #expect(ECMA.`48`.Cursor.forward(0).isEmpty)
+            #expect(ECMA.`48`.Cursor.back(0).isEmpty)
+            #expect(ECMA.`48`.Cursor.nextLine(0).isEmpty)
+            #expect(ECMA.`48`.Cursor.previousLine(0).isEmpty)
+            #expect(ECMA.`48`.Screen.scrollUp(0).isEmpty)
+            #expect(ECMA.`48`.Screen.scrollDown(0).isEmpty)
         }
 
         @Test
