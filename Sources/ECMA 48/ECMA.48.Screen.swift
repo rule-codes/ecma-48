@@ -1,4 +1,4 @@
 extension ECMA.`48` {
 
-    public enum Screen {}
+    @frozen public enum Screen {}
 }

@@ -1,7 +1,7 @@
 public import ECMA
 
 extension ECMA {
-    public enum `48` {}
+    @frozen public enum `48` {}
 }
 
 extension ECMA.`48` {

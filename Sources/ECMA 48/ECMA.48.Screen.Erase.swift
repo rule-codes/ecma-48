@@ -1,3 +1,3 @@
 extension ECMA.`48`.Screen {
-    public enum Erase {}
+    @frozen public enum Erase {}
 }

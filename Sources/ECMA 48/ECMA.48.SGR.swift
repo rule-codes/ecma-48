@@ -1,4 +1,4 @@
 extension ECMA.`48` {
 
-    public enum SGR {}
+    @frozen public enum SGR {}
 }
