@@ -1,6 +1,6 @@
 extension ECMA.`48`.SGR {
 
-    @frozen public enum Attribute: Int, Sendable, Hashable {
+    @frozen public enum Attribute: Int, Hashable {
 
         case reset = 0
 

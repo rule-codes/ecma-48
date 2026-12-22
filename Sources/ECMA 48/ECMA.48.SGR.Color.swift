@@ -1,6 +1,6 @@
 extension ECMA.`48`.SGR {
 
-    @frozen public enum Color: Sendable, Hashable {
+    @frozen public enum Color: Hashable {
 
         case palette(Palette)
 

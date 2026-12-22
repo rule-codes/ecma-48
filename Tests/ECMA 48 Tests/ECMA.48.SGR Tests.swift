@@ -15,6 +15,11 @@ extension `ECMA.48.SGR Tests` {
                 #expect(ECMA.`48`.SGR.Attribute.underline.sequence == "\u{001B}[4m")
             }
 
+            @Test func `the default colors are SGR 39 and 49`() {
+                #expect(ECMA.`48`.SGR.Color.defaultForeground == "\u{001B}[39m")
+                #expect(ECMA.`48`.SGR.Color.defaultBackground == "\u{001B}[49m")
+            }
+
             @Test func `palette foreground colors are correct`() {
                 #expect(ECMA.`48`.SGR.Color.palette(.red).foreground == "\u{001B}[31m")
                 #expect(ECMA.`48`.SGR.Color.palette(.green).foreground == "\u{001B}[32m")

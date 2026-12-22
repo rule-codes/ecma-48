@@ -39,14 +39,6 @@ extension ECMA.`48`.Cursor {
 
 extension ECMA.`48`.Cursor {
 
-    public static var save: String {
-        "\(ECMA.`48`.csi)s"
-    }
-
-    public static var restore: String {
-        "\(ECMA.`48`.csi)u"
-    }
-
     public static var hide: String {
         "\(ECMA.`48`.csi)?25l"
     }

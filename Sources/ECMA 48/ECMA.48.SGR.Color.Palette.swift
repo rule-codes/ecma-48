@@ -1,6 +1,6 @@
 extension ECMA.`48`.SGR.Color {
 
-    @frozen public enum Palette: Int, Sendable, Hashable, CaseIterable {
+    @frozen public enum Palette: Int, Hashable, CaseIterable {
 
         case black = 0
         case red = 1
@@ -26,14 +26,6 @@ extension ECMA.`48`.SGR.Color.Palette {
 
     public var isBright: Bool {
         rawValue >= 8
-    }
-
-    public var base: Self {
-        guard isBright else { return self }
-        guard let base = Self(rawValue: rawValue - 8) else {
-            preconditionFailure("A bright palette color has a base color 8 below it")
-        }
-        return base
     }
 }
 

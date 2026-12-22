@@ -1,5 +1,5 @@
 extension ECMA.`48`.Screen.Erase {
-    @frozen public enum Display: Int, Sendable {
+    @frozen public enum Display: Int {
 
         case toEnd = 0
 
