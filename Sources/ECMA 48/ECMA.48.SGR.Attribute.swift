@@ -1,6 +1,6 @@
 extension ECMA.`48`.SGR {
 
-    @frozen public enum Attribute: Int, Hashable {
+    @frozen public enum Attribute: Int, Hashable, CaseIterable {
 
         case reset = 0
 
@@ -22,6 +22,30 @@ extension ECMA.`48`.SGR {
 
         case strikethrough = 9
 
+        case primaryFont = 10
+
+        case firstAlternativeFont = 11
+
+        case secondAlternativeFont = 12
+
+        case thirdAlternativeFont = 13
+
+        case fourthAlternativeFont = 14
+
+        case fifthAlternativeFont = 15
+
+        case sixthAlternativeFont = 16
+
+        case seventhAlternativeFont = 17
+
+        case eighthAlternativeFont = 18
+
+        case ninthAlternativeFont = 19
+
+        case fraktur = 20
+
+        case doubleUnderline = 21
+
         case normalIntensity = 22
 
         case notItalic = 23
@@ -35,5 +59,27 @@ extension ECMA.`48`.SGR {
         case notHidden = 28
 
         case notStrikethrough = 29
+
+        case framed = 51
+
+        case encircled = 52
+
+        case overlined = 53
+
+        case notFramedOrEncircled = 54
+
+        case notOverlined = 55
+
+        case ideogramUnderline = 60
+
+        case ideogramDoubleUnderline = 61
+
+        case ideogramOverline = 62
+
+        case ideogramDoubleOverline = 63
+
+        case ideogramStress = 64
+
+        case notIdeogram = 65
     }
 }
