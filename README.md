@@ -28,11 +28,15 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### ECMA_48
 
 - `ECMA.48` (enum)
+- `ECMA.48.Control` (enum)
 - `ECMA.48.Cursor` (enum)
 - `ECMA.48.SGR` (enum)
 - `ECMA.48.SGR.Attribute` (enum)
 - `ECMA.48.SGR.Color` (enum)
 - `ECMA.48.SGR.Color.Palette` (enum)
+- `ECMA.48.SGR.Run` (struct)
+- `ECMA.48.SGR.Style` (struct)
+- `ECMA.48.SGR.Text` (struct)
 - `ECMA.48.Screen` (enum)
 - `ECMA.48.Screen.Erase` (enum)
 - `ECMA.48.Screen.Erase.Display` (enum)
