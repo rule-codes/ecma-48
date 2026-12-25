@@ -41,4 +41,16 @@ struct `ECMA.48.SGR.Selection Tests` {
     func `a character that combines after the final byte does not hide the sequence`() {
         #expect(Selection.reading("\u{001B}[1m\u{0301}x") == [Selection(["1"], text: "\u{0301}x")])
     }
+
+    @Test
+    func `each selection is handed out as parts of the text, without parameters before the first sequence`() {
+        var parameters: [Substring?] = []
+        var texts: [Substring] = []
+        Selection.forEach(in: "a\u{001B}[1;4mb\u{001B}[m") {
+            parameters.append($0)
+            texts.append($1)
+        }
+        #expect(parameters == [nil, "1;4", ""])
+        #expect(texts == ["a", "b", ""])
+    }
 }
