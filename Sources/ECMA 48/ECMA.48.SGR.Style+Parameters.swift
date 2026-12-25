@@ -1,6 +1,6 @@
 extension ECMA.`48`.SGR.Style {
 
-    mutating func apply(_ parameters: ArraySlice<UInt8>) -> [String] {
+    mutating func apply(_ parameters: Substring.UTF8View) -> [String] {
         let fields = parameters.split(separator: 0x3B, omittingEmptySubsequences: false).map { String(decoding: $0, as: UTF8.self) }
         var unrecognized: [String] = []
         var index = 0

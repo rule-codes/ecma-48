@@ -1,6 +1,6 @@
 extension ECMA.`48`.SGR {
 
-    @frozen public struct Style: Hashable, Sendable {
+    @frozen public struct Style: Hashable {
 
         public var attributes: [Attribute]
 

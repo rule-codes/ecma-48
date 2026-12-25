@@ -27,7 +27,8 @@ extension ECMA.`48`.SGR.Text {
     }
 
     static func isCut(_ text: String) -> Bool {
-        let bytes = [UInt8](text.utf8)
+        let utf8 = text.utf8
+        let bytes = utf8.span
         var index = 0
         var isCut = false
         while index < bytes.count {

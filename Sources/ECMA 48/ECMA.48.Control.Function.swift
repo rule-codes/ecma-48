@@ -6,9 +6,9 @@ extension ECMA.`48`.Control {
 
         let isComplete: Bool
 
-        let selection: ArraySlice<UInt8>?
+        let selection: Range<Int>?
 
-        init?(in bytes: [UInt8], at start: Int) {
+        init?(in bytes: Span<UInt8>, at start: Int) {
             switch bytes[start] {
             case 0x1B:
                 var index = start + 1
@@ -58,13 +58,13 @@ extension ECMA.`48`.Control {
             }
         }
 
-        init(end: Int, isComplete: Bool, selection: ArraySlice<UInt8>? = nil) {
+        init(end: Int, isComplete: Bool, selection: Range<Int>? = nil) {
             self.end = end
             self.isComplete = isComplete
             self.selection = selection
         }
 
-        init(sequenceIn bytes: [UInt8], from start: Int) {
+        init(sequenceIn bytes: Span<UInt8>, from start: Int) {
             var index = start
             var isStandard = true
             while index < bytes.count, (0x30...0x3F).contains(bytes[index]) {
@@ -80,10 +80,10 @@ extension ECMA.`48`.Control {
                 return
             }
             let isSelection = isStandard && intermediates == index && bytes[index] == 0x6D
-            self.init(end: index + 1, isComplete: true, selection: isSelection ? bytes[start..<intermediates] : nil)
+            self.init(end: index + 1, isComplete: true, selection: isSelection ? start..<intermediates : nil)
         }
 
-        init(stringIn bytes: [UInt8], from start: Int, bell: Bool) {
+        init(stringIn bytes: Span<UInt8>, from start: Int, bell: Bool) {
             var index = start
             while index < bytes.count {
                 let byte = bytes[index]

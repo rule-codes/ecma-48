@@ -6,7 +6,9 @@ extension ECMA.`48` {
 extension ECMA.`48`.Control {
 
     public static func stripping(_ text: some StringProtocol) -> String {
-        let bytes = [UInt8](text.utf8)
+        let string = String(text)
+        let utf8 = string.utf8
+        let bytes = utf8.span
         var kept: [UInt8] = []
         kept.reserveCapacity(bytes.count)
         var index = 0
@@ -17,7 +19,9 @@ extension ECMA.`48`.Control {
                 continue
             }
             if !function.isComplete {
-                kept += bytes[index..<function.end]
+                for offset in index..<function.end {
+                    kept.append(bytes[offset])
+                }
             }
             index = function.end
         }
