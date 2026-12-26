@@ -1,6 +1,6 @@
 extension ECMA.`48` {
 
-    @frozen public enum Control {}
+    public enum Control {}
 }
 
 extension ECMA.`48`.Control {
