@@ -32,10 +32,10 @@ extension ECMA.`48`.SGR.Color.Palette {
 extension ECMA.`48`.SGR.Color.Palette {
 
     var foreground: Int {
-        isBright ? 90 + rawValue - 8 : 30 + rawValue
+        isBright ? 82 &+ rawValue : 30 &+ rawValue
     }
 
     var background: Int {
-        isBright ? 100 + rawValue - 8 : 40 + rawValue
+        isBright ? 92 &+ rawValue : 40 &+ rawValue
     }
 }

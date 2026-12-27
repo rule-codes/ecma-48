@@ -43,6 +43,12 @@ struct `ECMA.48.SGR.Text Tests` {
     }
 
     @Test
+    func `a colour in colons that is read leaves nothing unrecognized`() {
+        #expect(Text(reading: "\u{001B}[38:5:196mx").runs == [Run("x", style: .init(foreground: .extended(196)))])
+        #expect(Text(reading: "\u{001B}[48:2::1:2:3:0mx").runs == [Run("x", style: .init(background: .rgb(r: 1, g: 2, b: 3)))])
+    }
+
+    @Test
     func `39 and 49 give back the default colours`() {
         #expect(Self.style(after: "31;41;39") == .init(background: .palette(.red)))
         #expect(Self.style(after: "31;41;49") == .init(foreground: .palette(.red)))
@@ -52,6 +58,7 @@ struct `ECMA.48.SGR.Text Tests` {
         ("1;2;22", [ECMA.`48`.SGR.Attribute]()), ("3;20;23", []), ("4;24", []), ("21;24", []), ("5;6;25", []), ("7;27", []),
         ("8;28", []), ("9;29", []), ("51;52;54", []), ("53;55", []), ("60;61;62;63;64;65", []), ("11;10", []),
         ("11;12", [.secondAlternativeFont]), ("4;21", [.doubleUnderline]), ("1;3;22", [.italic]),
+        ("1;4", [.bold, .underline]), ("1;21", [.bold, .doubleUnderline]),
     ])
     func `a parameter that switches off removes only what it names`(parameters: String, expected: [ECMA.`48`.SGR.Attribute]) {
         #expect(Self.style(after: parameters)?.attributes == expected)
@@ -123,6 +130,26 @@ struct `ECMA.48.SGR.Text Tests` {
     }
 
     @Test
+    func `a reset takes away every attribute and both colours`() {
+        #expect(Self.style(after: "1;4;60;31;42;0") == .init())
+    }
+
+    @Test
+    func `the 8-bit strings of the standard are stripped, and characters that share their first byte stay`() {
+        for introducer in ["\u{0090}", "\u{0098}", "\u{009E}", "\u{009F}"] {
+            #expect(ECMA.`48`.Control.stripping("a\(introducer)b\u{0007}c\u{009C}d") == "ad")
+        }
+        #expect(ECMA.`48`.Control.stripping("a\u{0085}\u{00A9}\u{001B}[1mb") == "a\u{0085}\u{00A9}b")
+    }
+
+    @Test
+    func `text after an unfinished sequence is no part of it when a style stands between them`() {
+        let text = Text(reading: "\u{001B}[1ma\u{001B}[\u{001B}[1m2Kb")
+        #expect(text.runs == [Run("a\u{001B}[", style: .init(attributes: [.bold])), Run("2Kb", style: .init(attributes: [.bold]))])
+        #expect(text.written == "\u{001B}[1ma\u{001B}[\u{001B}[0m\u{001B}[1m2Kb\u{001B}[0m")
+    }
+
+    @Test
     func `no control sequence of the standard is left`() {
         let text =
             "a\u{001B}[1mb\u{001B}[2K\u{001B}]8;;https://example.com\u{0007}c\u{001B}]8;;\u{001B}\\d\u{001B}P1q\u{001B}\\e"
@@ -160,7 +187,7 @@ struct `ECMA.48.SGR.Text Tests` {
             Text(reading: "\u{001B}[99999999999999999999999999;1mx").runs
                 == [Run("x", style: .init(attributes: [.bold]), unrecognized: ["99999999999999999999999999"])]
         )
-        for parameters in ["38", "38;5", "38;5;256", "38;2;1;2", "48;3;1", "38:5:999", "38:9:1", "4:3"] {
+        for parameters in ["38", "38;5", "38;5;256", "38;2;1;2", "48;3;1", "38:5:999", "38:9:1", "4:3", "38:", "38:5", "38:2:1:2", "48:2:1:2:256"] {
             #expect(Text(reading: "\u{001B}[\(parameters)mx").runs == [Run("x", unrecognized: [parameters])])
         }
     }
@@ -168,6 +195,17 @@ struct `ECMA.48.SGR.Text Tests` {
     @Test
     func `an unknown code with no text after it is not lost`() {
         #expect(Text(reading: "x\u{001B}[99m").runs == [Run("x"), Run("", unrecognized: ["99"])])
+    }
+
+    @Test
+    func `a text without characters has no runs`() {
+        #expect(Text(reading: "").runs.isEmpty)
+        #expect(Text(reading: "\u{001B}[1m").runs.isEmpty)
+    }
+
+    @Test
+    func `text of one style on both sides of a sequence is one run`() {
+        #expect(Text(reading: "ab\u{001B}[mcd\u{001B}[0me").runs == [Run("abcde")])
     }
 
     @Test

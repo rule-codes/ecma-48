@@ -31,14 +31,9 @@ extension ECMA.`48`.SGR.Text {
         let bytes = utf8.span
         var index = 0
         var isCut = false
-        while index < bytes.count {
-            guard let function = ECMA.`48`.Control.Function(in: bytes, at: index) else {
-                index += 1
-                isCut = false
-                continue
-            }
-            isCut = !function.isComplete && function.end == bytes.count
-            index = function.end
+        while let part = ECMA.`48`.Control.Part(in: bytes, at: index) {
+            isCut = part.isUnfinished
+            index = part.end
         }
         return isCut
     }

@@ -63,6 +63,11 @@ extension `ECMA.48.Cursor Tests` {
                 #expect(ECMA.`48`.Cursor.back(4) == "\u{001B}[4D")
             }
 
+            @Test func `moving by lines is CNL and CPL`() {
+                #expect(ECMA.`48`.Cursor.nextLine(2) == "\u{001B}[2E")
+                #expect(ECMA.`48`.Cursor.previousLine() == "\u{001B}[1F")
+            }
+
             @Test func `position sequence is correct`() {
                 #expect(ECMA.`48`.Cursor.position(row: 10, column: 20) == "\u{001B}[10;20H")
                 #expect(ECMA.`48`.Cursor.home == "\u{001B}[H")

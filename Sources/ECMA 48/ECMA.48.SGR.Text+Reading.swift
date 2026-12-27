@@ -9,68 +9,54 @@ extension ECMA.`48`.SGR.Text {
         var runStyle = style
         var unrecognized: [String] = []
         var kept = ""
-        var pending = 0..<0
-        var cut: Int?
+        var pending = 0
+        var isUnfinished = false
         var isCut = false
         var index = 0
 
-        func part(_ range: Range<Int>) -> Substring.UTF8View {
-            let lower = utf8.index(utf8.startIndex, offsetBy: range.lowerBound)
-            return utf8[lower..<utf8.index(lower, offsetBy: range.count)]
-        }
-
         func gather() {
-            guard !pending.isEmpty else { return }
-            let gathered = String(decoding: part(pending), as: UTF8.self)
+            guard pending != index else { return }
+            let gathered = String(ECMA.`48`.Control.slice(of: utf8, from: pending, to: index))
             if kept.isEmpty {
                 kept = gathered
             } else {
                 kept += gathered
             }
-            pending = 0..<0
+            pending = index
         }
 
         func close() {
-            gather()
             guard !kept.isEmpty || !unrecognized.isEmpty else { return }
             runs.append(.init(kept, style: runStyle, unrecognized: unrecognized))
             kept = ""
             unrecognized = []
         }
 
-        func keep(_ range: Range<Int>) {
-            if style != runStyle || isCut {
-                if !kept.isEmpty || !pending.isEmpty { close() }
-                runStyle = style
-                isCut = false
-            }
-            if pending.upperBound == range.lowerBound, !pending.isEmpty {
-                pending = pending.lowerBound..<range.upperBound
-            } else {
-                gather()
-                pending = range
-            }
-        }
-
-        while index < bytes.count {
-            let function = ECMA.`48`.Control.Function(in: bytes, at: index)
-            let end = function?.end ?? index + 1
-            guard let selection = function?.selection else {
-                keep(index..<end)
-                cut = function?.isComplete == false ? end : nil
-                index = end
+        while let part = ECMA.`48`.Control.Part(in: bytes, at: index) {
+            guard case .selection(let lower, let upper) = part.kind else {
+                if style != runStyle || isCut {
+                    if !kept.isEmpty { close() }
+                    runStyle = style
+                    isCut = false
+                }
+                isUnfinished = part.isUnfinished
+                index = part.end
                 continue
             }
-            if cut == index { isCut = true }
-            let unknown = style.apply(part(selection))
+            gather()
+            if isUnfinished { isCut = true }
+            isUnfinished = false
+            let unknown = style.apply(ECMA.`48`.Control.slice(of: utf8, from: lower, to: upper).utf8)
             if !unknown.isEmpty {
-                if !kept.isEmpty || !pending.isEmpty { close() }
+                if !kept.isEmpty { close() }
                 runStyle = style
                 isCut = false
                 unrecognized += unknown
             }
-            index = end
+            index = part.end
+            pending = index
         }
+        gather()
         close()
         self.init(runs: runs)
     }

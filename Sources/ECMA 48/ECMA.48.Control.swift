@@ -9,22 +9,26 @@ extension ECMA.`48`.Control {
         let string = String(text)
         let utf8 = string.utf8
         let bytes = utf8.span
-        var kept: [UInt8] = []
-        kept.reserveCapacity(bytes.count)
-        var index = 0
-        while index < bytes.count {
-            guard let function = Function(in: bytes, at: index) else {
-                kept.append(bytes[index])
-                index += 1
-                continue
-            }
-            if !function.isComplete {
-                for offset in index..<function.end {
-                    kept.append(bytes[offset])
+        let kept = [UInt8](capacity: bytes.count) { kept in
+            var index = 0
+            while let part = Part(in: bytes, at: index) {
+                switch part.kind {
+                case .byte(let byte): kept.append(byte)
+
+                case .unfinished:
+                    for byte in slice(of: utf8, from: index, to: part.end).utf8 { kept.append(byte) }
+
+                case .function, .selection: break
                 }
+                index = part.end
             }
-            index = function.end
         }
         return String(decoding: kept, as: UTF8.self)
+    }
+
+    static func slice(of utf8: String.UTF8View, from start: Int, to end: Int) -> Substring {
+        let lower = utf8.index(utf8.startIndex, offsetBy: start)
+        let upper = utf8.index(utf8.startIndex, offsetBy: end)
+        return Substring(utf8[lower..<upper])
     }
 }

@@ -15,26 +15,22 @@ extension ECMA.`48`.SGR.Selection {
         let utf8 = text.utf8
         let bytes = utf8.span
         var parameters: Substring?
-        var start = utf8.startIndex
+        var start = 0
         var index = 0
 
-        func close(at end: String.Index) {
-            guard start < end || parameters != nil else { return }
-            body(parameters, text[start..<end])
+        func close() {
+            guard start < index || parameters != nil else { return }
+            body(parameters, ECMA.`48`.Control.slice(of: utf8, from: start, to: index))
         }
 
-        while index < bytes.count {
-            let function = ECMA.`48`.Control.Function(in: bytes, at: index)
-            let end = function?.end ?? index + 1
-            if let selection = function?.selection {
-                close(at: utf8.index(utf8.startIndex, offsetBy: index))
-                let lower = utf8.index(utf8.startIndex, offsetBy: selection.lowerBound)
-                let upper = utf8.index(lower, offsetBy: selection.count)
-                parameters = text[lower..<upper]
-                start = utf8.index(utf8.startIndex, offsetBy: end)
+        while let part = ECMA.`48`.Control.Part(in: bytes, at: index) {
+            if case .selection(let lower, let upper) = part.kind {
+                close()
+                parameters = ECMA.`48`.Control.slice(of: utf8, from: lower, to: upper)
+                start = part.end
             }
-            index = end
+            index = part.end
         }
-        close(at: utf8.endIndex)
+        close()
     }
 }
