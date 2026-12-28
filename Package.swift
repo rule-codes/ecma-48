@@ -24,6 +24,7 @@ let package = Package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
     ],
     targets: [
         .target(
@@ -40,7 +41,8 @@ let package = Package(
         .testTarget(
             name: "ECMA 48 Tests",
             dependencies: [
-                .target(name: "ECMA 48")
+                .target(name: "ECMA 48"),
+                .product(name: "Random", package: "random"),
             ]
         ),
     ],

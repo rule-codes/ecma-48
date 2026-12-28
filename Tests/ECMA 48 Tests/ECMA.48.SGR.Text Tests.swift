@@ -1,4 +1,5 @@
 import ECMA_48
+import Random
 import Testing
 
 @Suite
@@ -222,7 +223,7 @@ struct `ECMA.48.SGR.Text Tests` {
             "\u{001B}[2K", "\u{009B}3",
         ]
         let parameters = ["", "0", "1", "4", "22", "31", "39", "44", "99", "38;5;9", "38;2;1;2;3", "38;5", "4:3"]
-        var generator = Seeded(state: 48)
+        var generator = Random.Splitmix64(seed: 48)
         for _ in 0..<2000 {
             var written = ""
             for _ in 0..<12 {
@@ -245,17 +246,5 @@ struct `ECMA.48.SGR.Text Tests` {
         #expect(text.plain.utf8.count == 400_000)
         #expect(ECMA.`48`.Control.stripping(long).utf8.count == 400_000)
         #expect(Text(reading: text.written) == text)
-    }
-}
-
-struct Seeded: RandomNumberGenerator {
-    var state: UInt64
-
-    mutating func next() -> UInt64 {
-        state &+= 0x9E37_79B9_7F4A_7C15
-        var value = state
-        value = (value ^ (value >> 30)) &* 0xBF58_476D_1CE4_E5B9
-        value = (value ^ (value >> 27)) &* 0x94D0_49BB_1331_11EB
-        return value ^ (value >> 31)
     }
 }
