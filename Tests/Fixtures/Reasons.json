@@ -1,44 +1,44 @@
 [
   {
     "place": "Sources/ECMA 48/ECMA.48.Control.swift stripping precondition",
-    "digest": "75ffd485e4e24432-936a36390772e306",
+    "digest": "75ffd485e4e24432-bf8aed7208a05abe",
     "claim": "safe",
     "reason": "The span has room for bytes.count bytes. Each pass of `while let part = Part(in: bytes, at: index)` appends at most the bytes from index to part.end and then goes on at part.end, which Part.init(in:at:) keeps past index and within bytes.count. So no byte is appended twice, and this one, for the part that is the single byte at index, has room.",
-    "writer": 9840
+    "writer": 11708
   },
   {
     "place": "Sources/ECMA 48/ECMA.48.Control.swift stripping precondition",
-    "digest": "02d1f88e9bec5e24-936a36390772e306",
+    "digest": "02d1f88e9bec5e24-bf8aed7208a05abe",
     "claim": "safe",
     "reason": "The span has room for bytes.count bytes. The loop goes over slice(of: utf8, from: index, to: part.end), which has part.end - index bytes, and then goes on at part.end, which Part.init(in:at:) keeps past index and within bytes.count. So every byte of the text is appended at most once, and each has room.",
-    "writer": 9840
+    "writer": 11708
   },
   {
     "place": "Sources/ECMA 48/ECMA.48.Control.swift slice unseen",
-    "digest": "af129be69098207b-f129e2dd3942457a",
+    "digest": "af129be69098207b-5e0a8bb8ace80c9a",
     "claim": "safe",
     "reason": "Every offset handed to slice is 0, an end of Control.Part, or the bounds of its selection. Part.init(in:at:) gives nothing unless `start >= 0, start < bytes.count`, and each end it gives is at least start + 1 and at most bytes.count, because next is 0 unless `second < bytes.count`, and sequence(in:from:) and string(in:from:bell:) read and pass a byte only where `index < bytes.count`. So start is between 0 and the count of the UTF-8 view the bytes were read from, and the offset stays inside the view.",
-    "writer": 9840
+    "writer": 11708
   },
   {
     "place": "Sources/ECMA 48/ECMA.48.Control.swift slice unseen",
-    "digest": "6c23d0854624bf01-f129e2dd3942457a",
+    "digest": "6c23d0854624bf01-5e0a8bb8ace80c9a",
     "claim": "safe",
     "reason": "Every offset handed to slice is 0, an end of Control.Part, or the bounds of its selection. Part.init(in:at:) gives nothing unless `start >= 0, start < bytes.count`, and each end it gives is at least start + 1 and at most bytes.count, because next is 0 unless `second < bytes.count`, and sequence(in:from:) and string(in:from:bell:) read and pass a byte only where `index < bytes.count`. So end is between 0 and the count of the UTF-8 view the bytes were read from, and the offset stays inside the view.",
-    "writer": 9840
+    "writer": 11708
   },
   {
     "place": "Sources/ECMA 48/ECMA.48.Control.swift slice index",
-    "digest": "761e32e49fe63946-f129e2dd3942457a",
+    "digest": "761e32e49fe63946-5e0a8bb8ace80c9a",
     "claim": "safe",
     "reason": "Every offset handed to slice is 0, an end of Control.Part, or the bounds of its selection. Part.init(in:at:) gives nothing unless `start >= 0, start < bytes.count`, and each end it gives is at least start + 1 and at most bytes.count, because next is 0 unless `second < bytes.count`, and sequence(in:from:) and string(in:from:bell:) read and pass a byte only where `index < bytes.count`. So lower and upper are both indices of this same view, no further than its end.",
-    "writer": 9840
+    "writer": 11708
   },
   {
     "place": "Sources/ECMA 48/ECMA.48.Control.swift slice range",
-    "digest": "b5124444baa80e78-f129e2dd3942457a",
+    "digest": "b5124444baa80e78-5e0a8bb8ace80c9a",
     "claim": "safe",
     "reason": "Every offset handed to slice is 0, an end of Control.Part, or the bounds of its selection. Part.init(in:at:) gives nothing unless `start >= 0, start < bytes.count`, and each end it gives is at least start + 1 and at most bytes.count, because next is 0 unless `second < bytes.count`, and sequence(in:from:) and string(in:from:bell:) read and pass a byte only where `index < bytes.count`. The callers hand over an earlier offset as start and a later one as end: the selection's start and the index that only grows from it, the pending start and the index, or a part's index and its end. So lower is never past upper.",
-    "writer": 9840
+    "writer": 11708
   }
 ]
