@@ -248,3 +248,14 @@ struct `ECMA.48.SGR.Text Tests` {
         #expect(Text(reading: text.written) == text)
     }
 }
+
+extension `ECMA.48.SGR.Text Tests` {
+    @Test
+    func `the printable text has no sequence and no control but the line feed and the tab`() {
+        #expect(ECMA.`48`.Control.printable("\u{001B}[31ma\r\n\tb\u{0007}\u{0008}c\u{0085}\u{001B}") == "a\n\tbc")
+        for unfinished in ["\u{001B}", "\u{001B}[", "\u{001B}[38;5", "\u{001B}]0;title", "\u{009B}1", "\u{001B}("] {
+            #expect(ECMA.`48`.Control.printable("a" + unfinished) == "a")
+        }
+        #expect(ECMA.`48`.Control.printable("\u{001B}_x\u{0007}b\u{001B}^y\u{0007}c") == "bc")
+    }
+}
