@@ -18,7 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ecma", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ecma-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/terminal", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
@@ -30,7 +30,7 @@ let package = Package(
         .target(
             name: "ECMA 48",
             dependencies: [
-                .product(name: "ECMA", package: "ecma"),
+                .product(name: "ECMA", package: "ecma-publications"),
                 .product(name: "Terminal", package: "terminal"),
                 .product(
                     name: "Standard Library Extensions",
